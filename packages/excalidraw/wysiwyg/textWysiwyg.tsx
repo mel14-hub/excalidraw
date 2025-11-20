@@ -382,12 +382,12 @@ export const textWysiwyg = ({
     app.actionManager.executeAction(actionDecreaseFontSize);
   } else if (actionIncreaseFontSize.keyTest(event)) {
     app.actionManager.executeAction(actionIncreaseFontSize);
-  // O bloco de salvamento DEVE ser um 'else if' para manter a cadeia.
+ 
   } else if (actionSaveToActiveFile.keyTest(event)) { 
-    event.preventDefault(); // <-- CORREÇÃO: Impede o navegador de salvar a página
+    event.preventDefault(); 
     handleSubmit();
     app.actionManager.executeAction(actionSaveToActiveFile);
-    // REMOVEMOS O 'return' AQUI
+ 
 
   } else if (event.key === KEYS.ESCAPE) {
     event.preventDefault();
@@ -395,7 +395,7 @@ export const textWysiwyg = ({
     handleSubmit();
 
   } else if (event.key === KEYS.ENTER && event[KEYS.CTRL_OR_CMD]) {
-// ... restante do código (continua o 'else if' normalmente)
+
     event.preventDefault();
     if (event.isComposing || event.keyCode === 229) {
       return;
