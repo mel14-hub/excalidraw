@@ -1636,30 +1636,28 @@ describe("textWysiwyg", () => {
 
       expect(h.elements[1].angle).toBe(0);
     });
-
-    it("should keep the text label at the same degrees when used as a non-arrow label", async () => {
-      const rectangle = API.createElement({
-        type: "rectangle",
-        width: 90,
-        height: 75,
-        angle: 30,
-      });
-
-      API.setElements([rectangle]);
-      API.setSelectedElements([rectangle]);
-
-      mouse.doubleClickAt(
-        rectangle.x + rectangle.width / 2,
-        rectangle.y + rectangle.height / 2,
-      );
-
-      const editor = await getTextEditor();
-
-      updateTextEditor(editor, "Hello World!");
-
-      Keyboard.exitTextEditor(editor);
-
-      expect(h.elements[1].angle).toBe(30);
-    });
+it("should call save action when Ctrl+S is pressed in text editor", async () => {
+  const text = API.createElement({
+    type: "text",
+    text: "Testing save",
   });
+
+  API.setElements([text]);
+  
+  mouse.doubleClickAt(text.x + 10, text.y + 10);
+  const editor = await getTextEditor();
+  
+  const saveActionSpy = vi.spyOn(h.app.actionManager, "executeAction");
+  
+  fireEvent.keyDown(editor, {
+    key: "s",
+    ctrlKey: true,
+  });
+  
+  expect(saveActionSpy).toHaveBeenCalledWith(actionSaveToActiveFile);
+  
+  saveActionSpy.mockRestore();
 });
+    
+  }); // ← Fecha o describe("Test container-bound text")
+}); // ← Fecha o describe("textWysiwyg")

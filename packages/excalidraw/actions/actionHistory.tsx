@@ -18,7 +18,11 @@ import { HistoryChangedEvent } from "../history";
 import { useEmitter } from "../hooks/useEmitter";
 import { t } from "../i18n";
 
-import { useStylesPanelMode } from "..";
+// ❌ REMOVA esta linha:
+// import { useStylesPanelMode } from "..";
+
+// ✅ ADICIONE esta linha:
+import { useDevice } from "../components/App";
 
 import type { History } from "../history";
 import type { AppClassProperties, AppState } from "../types";
@@ -83,7 +87,13 @@ export const createUndoAction: ActionCreator = (history) => ({
         history.isRedoStackEmpty,
       ),
     );
-    const isMobile = useStylesPanelMode() === "mobile";
+    
+    // ✅ SUBSTITUA esta linha:
+    // const isMobile = useStylesPanelMode() === "mobile";
+    
+    // PELA CORREÇÃO:
+    const device = useDevice();
+    const isMobile = device.isMobile;
 
     return (
       <ToolButton
@@ -123,7 +133,13 @@ export const createRedoAction: ActionCreator = (history) => ({
         history.isRedoStackEmpty,
       ),
     );
-    const isMobile = useStylesPanelMode() === "mobile";
+    
+    // ✅ SUBSTITUA esta linha:
+    // const isMobile = useStylesPanelMode() === "mobile";
+    
+    // PELA CORREÇÃO:
+    const device = useDevice();
+    const isMobile = device.isMobile;
 
     return (
       <ToolButton

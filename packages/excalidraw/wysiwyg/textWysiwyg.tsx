@@ -366,55 +366,64 @@ export const textWysiwyg = ({
   }
 
   editable.onkeydown = (event) => {
-    if (!event.shiftKey && actionZoomIn.keyTest(event)) {
-      event.preventDefault();
-      app.actionManager.executeAction(actionZoomIn);
-      updateWysiwygStyle();
-    } else if (!event.shiftKey && actionZoomOut.keyTest(event)) {
-      event.preventDefault();
-      app.actionManager.executeAction(actionZoomOut);
-      updateWysiwygStyle();
-    } else if (!event.shiftKey && actionResetZoom.keyTest(event)) {
-      event.preventDefault();
-      app.actionManager.executeAction(actionResetZoom);
-      updateWysiwygStyle();
-    } else if (actionDecreaseFontSize.keyTest(event)) {
-      app.actionManager.executeAction(actionDecreaseFontSize);
-    } else if (actionIncreaseFontSize.keyTest(event)) {
-      app.actionManager.executeAction(actionIncreaseFontSize);
-    } else if (event.key === KEYS.ESCAPE) {
-      event.preventDefault();
-      submittedViaKeyboard = true;
-      handleSubmit();
-    } else if (actionSaveToActiveFile.keyTest(event)) {
-      event.preventDefault();
-      handleSubmit();
-      app.actionManager.executeAction(actionSaveToActiveFile);
-    } else if (event.key === KEYS.ENTER && event[KEYS.CTRL_OR_CMD]) {
-      event.preventDefault();
-      if (event.isComposing || event.keyCode === 229) {
-        return;
-      }
-      submittedViaKeyboard = true;
-      handleSubmit();
-    } else if (
-      event.key === KEYS.TAB ||
-      (event[KEYS.CTRL_OR_CMD] &&
-        (event.code === CODES.BRACKET_LEFT ||
-          event.code === CODES.BRACKET_RIGHT))
-    ) {
-      event.preventDefault();
-      if (event.isComposing) {
-        return;
-      } else if (event.shiftKey || event.code === CODES.BRACKET_LEFT) {
-        outdent();
-      } else {
-        indent();
-      }
-      // We must send an input event to resize the element
-      editable.dispatchEvent(new Event("input"));
+  if (!event.shiftKey && actionZoomIn.keyTest(event)) {
+    event.preventDefault();
+    app.actionManager.executeAction(actionZoomIn);
+    updateWysiwygStyle();
+  } else if (!event.shiftKey && actionZoomOut.keyTest(event)) {
+    event.preventDefault();
+    app.actionManager.executeAction(actionZoomOut);
+    updateWysiwygStyle();
+  } else if (!event.shiftKey && actionResetZoom.keyTest(event)) {
+    event.preventDefault();
+    app.actionManager.executeAction(actionResetZoom);
+    updateWysiwygStyle();
+  } else if (actionDecreaseFontSize.keyTest(event)) {
+    app.actionManager.executeAction(actionDecreaseFontSize);
+  } else if (actionIncreaseFontSize.keyTest(event)) {
+    app.actionManager.executeAction(actionIncreaseFontSize);
+  // O bloco de salvamento DEVE ser um 'else if' para manter a cadeia.
+  } else if (actionSaveToActiveFile.keyTest(event)) { 
+    event.preventDefault(); // <-- CORREÇÃO: Impede o navegador de salvar a página
+    handleSubmit();
+    app.actionManager.executeAction(actionSaveToActiveFile);
+    // REMOVEMOS O 'return' AQUI
+
+  } else if (event.key === KEYS.ESCAPE) {
+    event.preventDefault();
+    submittedViaKeyboard = true;
+    handleSubmit();
+
+  } else if (event.key === KEYS.ENTER && event[KEYS.CTRL_OR_CMD]) {
+// ... restante do código (continua o 'else if' normalmente)
+    event.preventDefault();
+    if (event.isComposing || event.keyCode === 229) {
+      return;
     }
-  };
+    submittedViaKeyboard = true;
+    handleSubmit();
+
+  } else if (
+    event.key === KEYS.TAB ||
+    (event[KEYS.CTRL_OR_CMD] &&
+      (event.code === CODES.BRACKET_LEFT ||
+       event.code === CODES.BRACKET_RIGHT))
+  ) {
+    event.preventDefault();
+
+    if (event.isComposing) {
+      return;
+    } else if (event.shiftKey || event.code === CODES.BRACKET_LEFT) {
+      outdent();
+    } else {
+      indent();
+    }
+
+    editable.dispatchEvent(new Event("input"));
+  }
+};
+
+
 
   const TAB_SIZE = 4;
   const TAB = " ".repeat(TAB_SIZE);
