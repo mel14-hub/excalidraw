@@ -1647,17 +1647,21 @@ it("should call save action when Ctrl+S is pressed in text editor", async () => 
   mouse.doubleClickAt(text.x + 10, text.y + 10);
   const editor = await getTextEditor();
   
-  const saveActionSpy = vi.spyOn(h.app.actionManager, "executeAction");
+  // Cria o spy ANTES de disparar o evento
+  const executeActionSpy = vi.spyOn(h.app.actionManager, "executeAction");
   
+  // Dispara Ctrl+S
   fireEvent.keyDown(editor, {
-    key: "s",
+    key: KEYS.S.toLowerCase(),
+    code: CODES.KEY_S,
     ctrlKey: true,
   });
   
-  expect(saveActionSpy).toHaveBeenCalledWith(actionSaveToActiveFile);
+  // Verifica se foi chamado
+  expect(executeActionSpy).toHaveBeenCalledWith(actionSaveToActiveFile);
   
-  saveActionSpy.mockRestore();
-});
-    
+  // IMPORTANTE: Limpa o spy
+  executeActionSpy.mockRestore();
+}); 
   }); // ← Fecha o describe("Test container-bound text")
 }); // ← Fecha o describe("textWysiwyg")
